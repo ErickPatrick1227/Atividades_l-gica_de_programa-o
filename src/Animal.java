@@ -24,8 +24,9 @@ public class Animal {
 
     public void comer() {
         if (this.vivo) {
-            calorias += 10;
-
+            if (calorias < 100){
+                calorias += 10;
+            }
             if (calorias > 100) {
                 calorias = 100;
             }
@@ -38,7 +39,9 @@ public class Animal {
             if (this.vivo) {
                 System.out.println(nome + "comeu");
             }
-
+            else {
+                System.out.println(nome + " está cheio e não pode comer mais.");
+            }
         } else {
             System.out.println("O animal esta morto.");
         }
@@ -72,7 +75,7 @@ public class Animal {
 
     public void dormir() {
         if (this.vivo) {
-            if (this.forca +5 > 100) {
+            if (this.forca +10 > 100) {
                 this.forca = 100;
             } else {
                 this.forca = this.forca +5;
@@ -84,7 +87,7 @@ public class Animal {
             }
             verificarEstado();
             if (this.vivo) {
-                System.out.println(this.nome + " dormiu e recuperou 5 de forca.");
+                System.out.println(this.nome + " dormiu e recuperou 10 de forca.");
             }
             if (this.vivo) {
                 contador++;
