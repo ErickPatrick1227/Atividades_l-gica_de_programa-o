@@ -1,13 +1,17 @@
 public class Animal {
     protected String nome;
     protected int idade;
+    protected Familia familia;
+    protected Classe classe;
     protected boolean vivo;
     protected int calorias;
     protected int forca;
     private int contador = 0;
 
-    public void nascer(String nome) {
+    public void nascer(String nome, Classe classe, Familia familia) {
         this.nome = nome;
+        this.classe = classe;
+        this.familia = familia;
         this.idade = 0;
         this.vivo = true;
         this.calorias = 10;
@@ -16,9 +20,9 @@ public class Animal {
     }
 
     public void morrer() {
-        this.forca = 0;
-        this.calorias = 0;
-        this.vivo = false;
+        if (this.forca == 0 && this.calorias == 0) {
+            this.vivo = false;
+        }
         System.out.println(this.nome + " morreu!" + "Fim de jogo.");
     }
 
@@ -36,11 +40,11 @@ public class Animal {
             }
 
             verificarEstado();
-            if (this.vivo) {
-                System.out.println(nome + "comeu");
-            }
-            else {
+            if(calorias >= 100) {
                 System.out.println(nome + " está cheio e não pode comer mais.");
+            }
+            if (calorias < 100) {
+                System.out.println(nome + "comeu");
             }
         } else {
             System.out.println("O animal esta morto.");
@@ -78,7 +82,7 @@ public class Animal {
             if (this.forca +10 > 100) {
                 this.forca = 100;
             } else {
-                this.forca = this.forca +5;
+                this.forca = this.forca +10;
             }
             if (this.calorias -2 < 0) {
                 this.calorias = 0;
@@ -86,8 +90,11 @@ public class Animal {
                 this.calorias = this.calorias -2;
             }
             verificarEstado();
-            if (this.vivo) {
+            if (forca < 100) {
                 System.out.println(this.nome + " dormiu e recuperou 10 de forca.");
+            }
+            if (forca>=100) {
+                System.out.println(this.nome + " Nao esta cansado e nao precisa dormir." );
             }
             if (this.vivo) {
                 contador++;
@@ -109,8 +116,10 @@ public class Animal {
     }
 
     public void mostrarEstado() {
-        System.out.println("Estado do animal:");
+        System.out.println("\nEstado do animal:");
         System.out.println("Nome: " + this.nome);
+        System.out.println("Classe: " + this.classe.getNome());
+        System.out.println("Familia: " + this.familia.getNome());
         System.out.println("Idade: " + this.idade);
         System.out.println("Vivo: " + this.vivo);
         System.out.println("Calorias: " + this.calorias);

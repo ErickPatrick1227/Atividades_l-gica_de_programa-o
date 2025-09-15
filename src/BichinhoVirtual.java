@@ -3,13 +3,21 @@ import java.util.Scanner;
 public class BichinhoVirtual {
     public static void main(String[] args) {
         Scanner ler = new Scanner(System.in);
-        Animal bichinho = new Animal();
 
         System.out.println("Crie seu bichinho virtual!");
         System.out.print("Digite o nome do seu bichinho: ");
         String nome = ler.nextLine();
 
-        bichinho.nascer(nome);
+        System.out.print("Digite a classe do seu bichinho: ");
+        String nomeClasse = ler.nextLine();
+        System.out.print("Digite a família do seu bichinho: ");
+        String nomeFamilia = ler.nextLine();
+
+        Classe classe = new Classe(nomeClasse);
+        Familia familia = new Familia(nomeFamilia);
+
+        Animal bichinho = new Animal();
+        bichinho.nascer(nome, classe, familia);
 
         while (bichinho.estaVivo()){
             bichinho.mostrarEstado();
@@ -20,6 +28,7 @@ public class BichinhoVirtual {
             System.out.println("4 - Sair do jogo");
             System.out.print("Escolha uma opcao: ");
             int opcao = ler.nextInt();
+            ler.nextLine();
 
             switch (opcao){
                 case 1:
